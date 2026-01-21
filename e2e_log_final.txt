@@ -1,0 +1,19 @@
+✅ Connected to PostgreSQL (postgres)
+✅ PostgreSQL tables verified/created.
+✅ LLM initialized (openai/gpt-oss-120b)
+Testing full flow for: 'they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?'
+
+==================================================
+🚀 GENERATE RESPONSE: they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?
+==================================================
+
+Traceback (most recent call last):
+  File "/Users/tirthpatel/Downloads/lisco_chatbot/test_e2e_comparison.py", line 24, in <module>
+    test_full_flow()
+    ~~~~~~~~~~~~~~^^
+  File "/Users/tirthpatel/Downloads/lisco_chatbot/test_e2e_comparison.py", line 15, in test_full_flow
+    response = bot.generate_response(query)
+  File "/Users/tirthpatel/Downloads/lisco_chatbot/saas/saas_chatbot.py", line 89, in generate_response
+    cleaned_query = re.sub(r'[^a-z0-9\s]', '', query_lower).strip()
+                    ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value

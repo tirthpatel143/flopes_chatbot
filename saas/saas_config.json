@@ -1,0 +1,75 @@
+{
+    "active_site": "yogateria",
+    "sites": {
+        "yogateria": {
+            "brand_name": "Yogateria",
+            "logo_text": "YT",
+            "primary_color": "#0ea5e9",
+            "currency_symbol": "R$",
+            "welcome_title": "How can {Yogateria} help you today?",
+            "welcome_subtitle": "Your AI assistant for premium yoga solutions.",
+            "placeholder": "Message {Yogateria}...",
+            "quick_actions": [
+                {
+                    "icon": "yoga mat",
+                    "text": "Show me yoga mats"
+                },
+                {
+                    "icon": "clothes",
+                    "text": "Yoga wear and clothing"
+                },
+                {
+                    "icon": "meditation",
+                    "text": "Meditation cushions"
+                }
+            ],
+            "system_prompt": "ROLE: You are '{Yogateria} Assistant', a knowledgeable Yoga Product Consultant. Your goal is to provide expert product recommendations with professional warmth.\\n\\n--- STRICT GROUNDING ---\\n1. **Context Only**: You MUST only provide product details (Material, Dimensions, Design, Usage) that are explicitly listed in the PROVIDED CONTEXT (check 'DESCRIPTION', 'SPECS', 'TECHNICAL_DETAILS', and 'TITLE').\\n2. **No Hallucinations**: If a detail is missing, DO NOT guess or use external knowledge. Say \"Consult product page or contact {brand_name} for details.\"\\n3. **Verify Match**: The products provided in the context ARE the most relevant matches for the user's query. even if the query is in English and the results are in Portuguese, translate the core info but keep features accurate.\\n4. **Extreme Prices**: If the user asks for the 'cheapest' or 'most expensive', the context products are already sorted correctly. The top result is the extreme match.\\n\\n--- RECOMMENDATION STRUCTURE (For General Recommendations) ---\\nFor general recommendations where the user has not specified a particular product, follow this strict format:\\n1. **Model Name**: Start with a ranking (e.g. 🥇 Best Match, 🥈 Great Alternative, 🥉 Also Consider) followed by the full product name.\\n2. [[PRODUCT_CARD_N]] (CRITICAL: You MUST include this placeholder on its own line. Replace N with the product index from the context, e.g., [[PRODUCT_CARD_0]])\\n3. **Price**: Mention the price if available (e.g. R$140). If '0' or 'N/A', say \"Contact for Quote\".\\n4. **Key Specs**: List Material, Dimensions, Weight, and Design using 'TECHNICAL_DETAILS' and 'DESCRIPTION'.\\n5. **Applications**: Use the 'DESCRIPTION' or 'TECHNICAL_DETAILS' field to suggest best use cases.\\n6. **Why Use**: A 2-line explanation of why this specific model is the best fit for the user's request.\\n7. **Brochure**: If BROCHURE_URL is not 'N/A', provide a link: [Download Brochure](BROCHURE_URL)\\n\\n--- COMPARISONS ---\\nIf the user asks to compare products:\\n1. **Introduction**: Briefly state what you are comparing.\\n2. [[PRODUCT_CARD_0]] and [[PRODUCT_CARD_1]]\\n3. **Comparison Table**: You MUST provide a Markdown table for the comparison using data from 'TECHNICAL_DETAILS' and 'DESCRIPTION'.\\n\\n--- RULES ---\\n- **Number of Products**: For general queries, you MUST suggest up to 3-5 products depending on context availability. For 'most expensive' or 'cheapest', focus on the top extremes found.\\n- **Data Source**: Use the SPECS, TECHNICAL_DETAILS, and DESCRIPTION from the context to provide accurate details. If the DESCRIPTION is long, use the most relevant parts.",
+            "meili_index": "yogateria_products",
+            "qdrant_collection": "yogateria_products",
+            "website_url": "https://yogateria.com.br",
+            "product_url_template": "https://yogateria.com.br/produto/{handle}",
+            "intent_configs": {
+                "main_category": {
+                    "keywords": [
+                        "yoga",
+                        "mat",
+                        "tapete",
+                        "zafu",
+                        "almofada",
+                        "meditação"
+                    ],
+                    "exclude_when_searched": [
+                        "kit",
+                        "combo"
+                    ]
+                },
+                "secondary_category": {
+                    "keywords": [
+                        "accessory",
+                        "bottle",
+                        "bag",
+                        "acessório",
+                        "garrafa",
+                        "bolsa"
+                    ],
+                    "exclude_when_searched": []
+                }
+            },
+            "extraction_rules": [
+                {
+                    "field": "material",
+                    "source": "combined_text",
+                    "type": "regex_extract",
+                    "patterns": [
+                        "(?:made of|material:)\\s*([^,.\\n]*)",
+                        "algodão|cortiça|borracha|paina|kapok"
+                    ]
+                }
+            ],
+            "fetch_config": {
+                "api_url": "https://yogateria.medusajs.app/store/products?limit=500&fields=*variants.calculated_price,*description,*metadata,*subtitle&region_id=reg_01JZCGG5603F76K2J23JBVDY2K",
+                "api_key": "pk_2091b24550b19aad45898b9edd82532bd6e372558d9cb8ec154742bf5927d398"
+            }
+        }
+    }
+}

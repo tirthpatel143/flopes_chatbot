@@ -1,0 +1,17 @@
+{
+    "meilisearch_url": "http://localhost:7700",
+    "meilisearch_api_key": "oeyK0Y7Pd79lVbqvt5D3DW4NV-fIthHMoA2b0oL6uzc",
+    "index_name": "yogateria",
+    "api_endpoint": "https://yogateria.medusajs.app/store/products?fields=*variants.product_variant_images,*additional_details,*seo_details,*variants.calculated_price&limit=1000&offset=0&region_id=reg_01JZCGG5603F76K2J23JBVDY2K",
+    "publishable_api_key": "pk_2091b24550b19aad45898b9edd82532bd6e372558d9cb8ec154742bf5927d398",
+    "openai_api_key": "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",
+    "openai_base_url": "https://openrouter.ai/api/v1",
+    "openai_model": "openai/gpt-oss-120b",
+    "postgresql": {
+        "host": "localhost",
+        "port": "5432",
+        "database": "postgres",
+        "user": "postgres",
+        "password": "Tirth@7421"
+    }
+}

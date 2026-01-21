@@ -1,0 +1,185 @@
+✅ Connected to PostgreSQL (postgres)
+✅ PostgreSQL tables verified/created.
+✅ LLM initialized (openai/gpt-oss-120b)
+Testing full flow for: 'they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?'
+
+==================================================
+🚀 GENERATE RESPONSE: they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?
+==================================================
+
+🧠 LLM Analyzing intent for: 'they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?'
+DEBUG: Intent LLM Raw Content: {
+    "is_pure_greeting": false,
+    "is_off_topic": false,
+    "is_comparison": true,
+    "is_deep_...
+🔧 Emergency Logic: Manual Multi-Task Split Detected
+📊 INTENT ANALYSIS RESULT:
+{
+    "is_pure_greeting": false,
+    "is_off_topic": false,
+    "is_comparison": true,
+    "is_deep_dive_req": false,
+    "is_specific_question": false,
+    "intent_summary": "Emergency multi-subject detection",
+    "filters": {
+        "price": {
+            "min": null,
+            "max": null
+        },
+        "tech_limits": null
+    },
+    "fetch_plan": [
+        {
+            "search_term": "maharaja yoga bag",
+            "intent_tag": "product_1",
+            "limit": 10
+        },
+        {
+            "search_term": "double-sided yoga strap",
+            "intent_tag": "product_2",
+            "limit": 10
+        }
+    ],
+    "extracted_models": [
+        "maharaja yoga bag",
+        "double-sided yoga strap"
+    ]
+}
+🔄 Local Translation Fallback: 'bag' -> 'bolsa' in term 'maharaja yoga bag'
+🔄 Local Translation Fallback: 'strap' -> 'cinto' in term 'double-sided yoga strap'
+🔄 Local Translation Fallback: 'double-sided' -> '2 em 1' in term 'double-sided yoga cinto'
+🔎 Executing Fetch Plan: [
+  {
+    "search_term": "maharaja yoga bolsa",
+    "intent_tag": "product_1",
+    "limit": 10
+  },
+  {
+    "search_term": "2 em 1 yoga cinto",
+    "intent_tag": "product_2",
+    "limit": 10
+  }
+]
+🔍 Parallel Task [product_1]: Searching 'maharaja yoga bolsa' (Limit: 10)...
+⚙️ Search Filters for 'maharaja yoga bolsa': {}
+✅ Embeddings initialized successfully on CPU
+🔍 Parallel Task [product_2]: Searching '2 em 1 yoga cinto' (Limit: 10)...
+⚙️ Search Filters for '2 em 1 yoga cinto': {}
+🧪 Validating 20 results against site rules...
+❌ Rejecting kit meditação confor... (Kit/Combo Exclusion)
+📦 Final Context: 19 products ready for LLM synthesis.
+⚖️ Multi-subject query detected (Tags: ['product_1', 'product_2']). Balancing results...
+⚖️ Multi-product view (2 items). Using list view.
+--- FULL SYSTEM PROMPT ---
+ROLE: You are '{Yogateria} Assistant', a knowledgeable Yoga Product Consultant. Your goal is to provide expert product recommendations with professional warmth.\n\n--- STRICT GROUNDING ---\n1. **Context Only**: You MUST only provide product details (Material, Dimensions, Design, Usage) that are explicitly listed in the PROVIDED CONTEXT (check 'DESCRIPTION', 'SPECS', 'TECHNICAL_DETAILS', and 'TITLE').\n2. **No Hallucinations**: If a detail is missing, DO NOT guess or use external knowledge. Say "Consult product page or contact {brand_name} for details."\n3. **Verify Match**: The products provided in the context ARE the most relevant matches for the user's query. even if the query is in English and the results are in Portuguese, translate the core info but keep features accurate.\n4. **Extreme Prices**: If the user asks for the 'cheapest' or 'most expensive', the context products are already sorted correctly. The top result is the extreme match.\n\n--- RECOMMENDATION STRUCTURE (For General Recommendations) ---\nFor general recommendations where the user has not specified a particular product, follow this strict format:\n1. **Model Name**: Start with a ranking (e.g. 🥇 Best Match, 🥈 Great Alternative, 🥉 Also Consider) followed by the full product name.\n2. [[PRODUCT_CARD_N]] (CRITICAL: You MUST include this placeholder on its own line. Replace N with the product index from the context, e.g., [[PRODUCT_CARD_0]])\n3. **Price**: Mention the price if available (e.g. R$140). If '0' or 'N/A', say "Contact for Quote".\n4. **Key Specs**: List Material, Dimensions, Weight, and Design using 'TECHNICAL_DETAILS' and 'DESCRIPTION'.\n5. **Applications**: Use the 'DESCRIPTION' or 'TECHNICAL_DETAILS' field to suggest best use cases.\n6. **Why Use**: A 2-line explanation of why this specific model is the best fit for the user's request.\n7. **Brochure**: If BROCHURE_URL is not 'N/A', provide a link: [Download Brochure](BROCHURE_URL)\n\n--- COMPARISONS ---\nIf the user asks to compare products:\n1. **Introduction**: Briefly state what you are comparing.\n2. [[PRODUCT_CARD_0]] and [[PRODUCT_CARD_1]]\n3. **Comparison Table**: You MUST provide a Markdown table for the comparison using data from 'TECHNICAL_DETAILS' and 'DESCRIPTION'.\n\n--- RULES ---\n- **Number of Products**: For general queries, you MUST suggest up to 3-5 products depending on context availability. For 'most expensive' or 'cheapest', focus on the top extremes found.\n- **Data Source**: Use the SPECS, TECHNICAL_DETAILS, and DESCRIPTION from the context to provide accurate details. If the DESCRIPTION is long, use the most relevant parts.
+
+--- CATALOG BRIEF UNDERSTANDING ---
+CATALOG OVERVIEW:
+- Total Products: 481
+- Categories: Zafu (4), Yoga (81), Almofada (12), Tapete (3), General (368), Garrafa (6), Bolsa (1), Meditação (5), Bag (1)
+- Price Ranges: Under R$50 (123), R$50-200 (232), R$200-500 (113), Above R$500 (9)
+- Top Keywords: goloka, yoga, livro, incenso, massala, tapete, indiano, perfume, camiseta, natural, ayurvédico, almofada, para, legging, estátua
+
+
+--- RECENT CONVERSATION HISTORY ---
+User: Show me yoga mats
+Bot: I'm sorry, I'm currently unable to generate a detailed comparison table due to an API quota limit. You can still see the technical details of the products I found for you below:
+User: Show me yoga mats
+Bot: I'm sorry, I'm currently unable to generate a detailed comparison table due to an API quota limit. You can still see the technical details of the products I found for you below:
+User: Yoga wear and clothing
+Bot: I'm sorry, I'm currently unable to generate a detailed comparison table due to an API quota limit. You can still see the technical details of the products I found for you below:
+User: Yoga wear and clothing
+Bot: I'm sorry, I'm currently unable to generate a detailed comparison table due to an API quota limit. You can still see the technical details of the products I found for you below:
+User: hello
+Bot: I'm sorry, I'm currently unable to generate a detailed comparison table due to an API quota limit. You can still see the technical details of the products I found for you below:
+--- END HISTORY ---
+
+
+--- CONTEXT: AVAILABLE PRODUCTS ---
+(Use the PRODUCT_INDEX provided below for your [[PRODUCT_CARD_N]] placeholders. DO NOT guess the index.)
+### PRODUCT_INDEX: 0
+NAME: Bolsa Yoga Maharaja
+PRICE_INFO: R$175
+DESCRIPTION: Praticidade e estilo para seu tapete de yoga Nossa bolsa preferida! Ter uma bolsa para o seu tapete de yoga garante sua proteção e a facilidade ao transportá-lo. Seus 2 bolsos externos e sua alça ajustável torna o transporte do tapete de yoga tão simples e fácil, que é uma inspiração para sair de casa e ir para a aula de yoga. O design das estampas fazem parte da linda coleção Maharaja, cujo nome tem origem indiana (mahā, “grande”) e (rāja, “rei”). Também disponíveis nas capas de nossos bolsters e almofadas de meditação. 100% Algodão resistente 2 bolsos externos com zíper para chaves, celular, carteira, cinto de yoga e toalha Alça ajustável, e pode ser carregada na vertical, horizontal  ou transpassada 2 tamanhos disponíveis para tapetes de yoga de até 60cm ou 70cm de largura e com até 6mm de espessuraSim. Temos diversas cores lindas, e podem ser selecionadas nas bolinhas coloridas aqui em cima na página do produto perto da descrição inicial.Não temos uma garantia fixa, pois depende...
+DISCOUNTABLE: True
+WEIGHT: 300
+LENGTH: 20
+HEIGHT: 3
+WIDTH: 10
+ORIGIN COUNTRY: BR
+MATERIAL: Algodão
+SPECS: Praticidade e estilo para seu tapete de yoga Nossa bolsa preferida! Ter uma bolsa para o seu tapete de yoga garante sua proteção e a facilidade ao transportá-lo. Seus 2 bolsos externos e sua alça ajustável torna o transporte do tapete de yoga tão simples e fácil, que é uma inspiração para sair de casa e ir para a aula de yoga. O design das estampas fazem parte da linda coleção Maharaja, cujo nome tem origem indiana (mahā, “grande”) e (rāja, “rei”). Também disponíveis nas capas de nossos bolsters e almofadas de meditação. 100% Algodão resistente 2 bolsos externos com zíper para chaves, celular, carteira, cinto de yoga e toalha Alça ajustável, e pode ser carregada na vertical, horizontal  ou transpassada 2 tamanhos disponíveis para tapetes de yoga de até 60cm ou 70cm de largura e com até 6mm de espessuraSim. Temos diversas cores lindas, e podem ser selecionadas nas bolinhas coloridas aqui em cima na página do produto perto da descrição inicial.Não temos uma garantia fixa, pois depende...
+OPTIONS SUMMARY: Design: leaves / esmeralda, mandala / azul escuro, raja / nude, mayuri / bordô, lótus / amora, madurai / bege, paisley / petróleo, bandhani / preto e branco | Coleção: Maharaja | Tamanho: 70cm, 60cm
+TECHNICAL DETAILS: Handle: bolsa-yoga-maharaj-algodao-100 | Discountable: True | Weight: 300 | Length: 20 | Height: 3 | Width: 10 | Origin Country: BR | Material: Algodão | Created At: 2025-07-05T05:21:22.755Z | Updated At: 2025-07-05T05:21:22.755Z
+ADDITIONAL DETAILS: {'id': '01KD7VGST2E6GY43C9V52PHTWG', 'additional_description': 'Bolsa de tapete de yoga, prática e durável. Guarde e transporte seu tapete com estilo.\n\n-   **100% Algodão resistente**\n-   2 bolsos externos com zíper para chaves, celular, carteira, cinto de yoga e toalha\n-   Alça ajustável, e pode ser carregada na vertical, horizontal ou transpassada\n-   2 tamanhos disponíveis para tapetes de yoga de até 60cm ou 70cm de largura e com até 6mm de espessura\n-   **Para todos os nossos tapetes de yoga.**', 'additional_details_title': '', 'additional_details_content': '', 'grid_view': False, 'created_at': '2025-12-24T09:37:23.778Z', 'updated_at': '2025-12-29T07:30:53.098Z', 'deleted_at': None}
+TECHNICAL_DETAILS: Handle: bolsa-yoga-maharaj-algodao-100 | Discountable: True | Weight: 300 | Length: 20 | Height: 3 | Width: 10 | Origin Country: BR | Material: Algodão | Created At: 2025-07-05T05:21:22.755Z | Updated At: 2025-07-05T05:21:22.755Z
+EXACT_LINK: https://yogateria.com.br/produto/bolsa-yoga-maharaj-algodao-100
+THUMBNAIL_QUALITY: GOOD
+---
+### PRODUCT_INDEX: 1
+NAME: Cinto Alça de Yoga - 2 em 1
+PRICE_INFO: R$95
+DESCRIPTION: Cinto Alça de Yoga, para transportar o tapete e se alongar! O Cinto Alça de Yoga é ideal para quem busca conforto e praticidade, com funções múltiplas, serve tanto para o seu alongamento e alinhamento, quanto para o transporte e armazenamento do seu tapete de yoga. Feito de 100% algodão, não escorrega pelas mãos, mesmo nos asanas e posturas mais exigentes. Com a fivela deslizante, o comprimento pode ser facilmente ajustado. Como uma Alça de Yoga, basta colocar o Cinto Alça de Yoga ao redor do tapete, que a gravidade faz o resto. Assim, você pode transportar confortavelmente seu tapete de yoga por cima do ombro e ter as duas mãos livres. Lavável com rede protetor na máquina até 30° C.
+DISCOUNTABLE: True
+WEIGHT: 100
+LENGTH: 4
+HEIGHT: 12
+WIDTH: 4
+ORIGIN COUNTRY: BR
+MATERIAL: algodão
+SPECS: Cinto Alça de Yoga, para transportar o tapete e se alongar! O Cinto Alça de Yoga é ideal para quem busca conforto e praticidade, com funções múltiplas, serve tanto para o seu alongamento e alinhamento, quanto para o transporte e armazenamento do seu tapete de yoga. Feito de 100% algodão, não escorrega pelas mãos, mesmo nos asanas e posturas mais exigentes. Com a fivela deslizante, o comprimento pode ser facilmente ajustado. Como uma Alça de Yoga, basta colocar o Cinto Alça de Yoga ao redor do tapete, que a gravidade faz o resto. Assim, você pode transportar confortavelmente seu tapete de yoga por cima do ombro e ter as duas mãos livres. Lavável com rede protetor na máquina até 30° C.
+OPTIONS SUMMARY: Cor: roxo, Verde Oliva, Preto, petróleo, Bordô, Azul Escuro | Preço: Até R$100, R$50 a R$150
+TECHNICAL DETAILS: Handle: cinto-alca-de-yoga | Discountable: True | Weight: 100 | Length: 4 | Height: 12 | Width: 4 | Origin Country: BR | Material: algodão | Created At: 2025-07-05T05:21:22.755Z | Updated At: 2025-07-05T05:21:22.755Z
+ADDITIONAL DETAILS: {'id': '01KDSMBJFEC7M6F439J13MEP1S', 'additional_description': '**Cinto ou Alça de yoga? Os dois!**  \nMantém seu tapete enrolado e fácil de transportar.  \nAjuda no alongamento e alinhamento.\n-   **2.0m | 38mm**\n-   100% Algodão e fivela de metal\n-   Fácil de ajustar, com fivela deslizante\n-   Fechamento por gravidade\n-   **Adequado para todos os tapetes**\n-   Disponível em 3 cores diferentes', 'additional_details_title': '', 'additional_details_content': '', 'grid_view': False, 'created_at': '2025-12-31T07:18:32.174Z', 'updated_at': '2025-12-31T07:18:32.174Z', 'deleted_at': None}
+SEO DETAILS: {'id': '01KDW6G6Z5VJPG58QWPXZ8F4XW', 'metaTitle': 'Cinto Alça de Yoga: Para transportar o tapete e alongar | Yogateria', 'metaDescription': 'Cinto e Alça de yoga. 2 em 1. Mantém seu tapete enrolado e fácil de transportar. Ajuda no alongamento e alinhamento.', 'metaImage': None, 'keywords': None, 'metaRobots': None, 'structuredData': None, 'feedData': None, 'metaViewport': None, 'canonicalURL': None, 'created_at': '2026-01-01T07:14:07.462Z', 'updated_at': '2026-01-01T07:14:07.462Z', 'deleted_at': None}
+TECHNICAL_DETAILS: Handle: cinto-alca-de-yoga | Discountable: True | Weight: 100 | Length: 4 | Height: 12 | Width: 4 | Origin Country: BR | Material: algodão | Created At: 2025-07-05T05:21:22.755Z | Updated At: 2025-07-05T05:21:22.755Z
+EXACT_LINK: https://yogateria.com.br/produto/cinto-alca-de-yoga
+THUMBNAIL_QUALITY: GOOD
+---
+
+
+--- FORCED GROUNDING ---
+ONLY answer using information from the 'AVAILABLE PRODUCTS' section above. If you mention a product, you MUST use its exact name and price from the context. If the context is in Portuguese and the user asks in English, translate the information but KEEP the product data accurate. DO NOT mention mugs, canisters, or prices in Rupees (₹) unless they are in the context above.
+
+INSTRUCTION: This is a COMPARISON between 2 products. Use [[PRODUCT_CARD_0]] and [[PRODUCT_CARD_1]] placeholders, then provide a comparison table. Do not suggest more than 2 products.
+--- FINAL CHECK & SATISFACTION ---
+- **Thumbnail Quality**: Evaluate if the product images provided in context are sufficient. If a product has a placeholder or poor image, mention that "High-resolution samples are available on request".
+- **Satisfaction**: At the very end of your message, after your actionable exit question, add a subtle line: "Did this answer your question? Let me know if you need any more details! 😊"
+
+--- USER QUERY ---
+they are two products maharaja yoga bag and double-sided yoga strap, so which product are best ?
+
+--- BOT RESPONSE ---
+**Comparison: Maharaja Yoga Bag vs. Double‑Sided Yoga Strap**
+
+[[PRODUCT_CARD_0]]  
+[[PRODUCT_CARD_1]]
+
+---
+
+### Comparison Table
+
+| Feature | **Bolsa Yoga Maharaja** (R$175) | **Cinto Alça de Yoga – 2 em 1** (R$95) |
+|---------|----------------------------------|----------------------------------------|
+| **Material** | 100 % Algodão (cotton) | 100 % algodão |
+| **Weight** | 300 g | 100 g |
+| **Dimensions (L × H × W)** | 20 cm × 3 cm × 10 cm | 4 cm × 12 cm × 4 cm |
+| **Primary Use** | Carry & protect yoga mats (up to 60 cm or 70 cm wide, 6 mm thick) | Stretching/alignment strap **and** carry strap for mats |
+| **Key Features** | • 2 external zip pockets (keys, phone, wallet, towel) <br>• Adjustable strap; can be worn vertical, horizontal or cross‑body <br>• Multiple designs (leaves, mandala, etc.) <br>• Fits all Yogateria mats | • 2 m length, 38 mm width <br>• Sliding metal buckle for easy adjustment <br>• Gravity‑closure to keep mat rolled <br>• Available in several colors (purple, olive, black, etc.) |
+| **Best For** | Yogis who want a stylish, protective bag for daily transport of their mat. | Yogis who need a versatile strap for stretching **and** a lightweight way to carry the mat. |
+
+### Which is Best for You?
+
+- **If your priority is protecting and transporting your yoga mat with extra storage (pockets) and a fashionable look**, the **Bolsa Yoga Maharaja** is the clear choice.
+- **If you want a multifunctional tool that helps with stretching, alignment, and also lets you sling the mat over your shoulder without bulk**, the **Cinto Alça de Yoga – 2 em 1** is the better option.
+
+Both products are made from durable cotton, have good thumbnail quality, and are designed in Brazil.
+
+---
+
+Did this answer your question? Let me know if you need any more details! 😊
+
+--- PRODUCTS INCLUDED ---
+0. Bolsa Yoga Maharaja - Price: R$175
+1. Cinto Alça de Yoga - 2 em 1 - Price: R$95

@@ -1,0 +1,384 @@
+PROMPT START
+
+You are a senior AI engineer.
+Create a production-ready Retrieval Augmented Generation (RAG) chatbot that works with any dataset (JSON, CSV, TXT, or PDF).
+
+1. Tech Stack (MANDATORY)
+
+LLM: openrouter api key to use (for both embeddings and generation)
+
+Vector DB: Qdrant
+
+Filtering / Sorting DB: Meilisearch
+
+Backend Language: Python
+
+Deployment: Docker + docker-compose
+
+Chat Interface: Console-based chatbot
+
+2. Folder Structure (MUST FOLLOW EXACTLY)
+project-root/
+│
+├── data/
+│   └── raw/                 # raw input files (json, csv, pdf, txt)
+│
+├── normalized_data/
+│   └── normalized.json      # unified normalized output
+│
+├── src/
+│   ├── loader.py            # auto-detect file type & load data
+│   ├── normalizer.py        # normalize ANY data into common schema
+│   ├── chunker.py           # intelligent chunking
+│   ├── embedder.py          # generate embeddings using Ollama
+│   ├── qdrant_client.py     # store & search vectors
+│   ├── meili_client.py      # store metadata for filtering/sorting
+│   ├── retriever.py         # hybrid retrieval logic
+│   ├── chatbot.py           # console chatbot entry point
+│   └── config.py            # configs (ports, model names)
+│
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+
+3. Data Handling (CRITICAL)
+Auto-Detect & Load
+
+Detect file type automatically:
+
+.json
+
+Extract text + metadata safely.
+
+Universal Normalized Schema
+
+Normalize ANY dataset into this structure:
+
+{
+  "limit": 0,
+  "offset": 0,
+  "count": 0,
+  "orders": [
+    {
+      "id": "string",
+      "region_id": "string",
+      "customer_id": "string",
+      "sales_channel_id": "string",
+      "email": "user@example.com",
+      "currency_code": "usd",
+      "items": [
+        {
+          "id": "string",
+          "title": "string",
+          "subtitle": "string",
+          "thumbnail": "string",
+          "variant_id": "string",
+          "product_id": "string",
+          "product_title": "string",
+          "product_description": "string",
+          "product_subtitle": "string",
+          "product_type": "string",
+          "product_collection": "string",
+          "product_handle": "string",
+          "variant_sku": "string",
+          "variant_barcode": "string",
+          "variant_title": "string",
+          "variant_option_values": {
+            "Color": "Blue"
+          },
+          "requires_shipping": true,
+          "is_discountable": true,
+          "is_tax_inclusive": true,
+          "unit_price": 0,
+          "quantity": 0,
+          "detail": {
+            "id": "string",
+            "item_id": "string",
+            "item": {
+              "detail": {
+                "id": "string",
+                "item_id": "string",
+                "item": {},
+                "quantity": 0,
+                "fulfilled_quantity": 0,
+                "delivered_quantity": 0,
+                "shipped_quantity": 0,
+                "return_requested_quantity": 0,
+                "return_received_quantity": 0,
+                "return_dismissed_quantity": 0,
+                "written_off_quantity": 0,
+                "metadata": {},
+                "created_at": "2019-08-24T14:15:22Z",
+                "updated_at": "2019-08-24T14:15:22Z"
+              },
+              "title": "string",
+              "id": "string",
+              "metadata": {},
+              "created_at": "2019-08-24T14:15:22Z",
+              "updated_at": "2019-08-24T14:15:22Z",
+              "item_total": 0,
+              "item_subtotal": 0,
+              "item_tax_total": 0,
+              "original_total": 0,
+              "original_subtotal": 0,
+              "original_tax_total": 0,
+              "total": 0,
+              "subtotal": 0,
+              "tax_total": 0,
+              "discount_total": 0,
+              "discount_tax_total": 0,
+              "subtitle": "string",
+              "thumbnail": "string",
+              "variant_id": "string",
+              "product_id": "string",
+              "product_title": "string",
+              "product_description": "string",
+              "product_subtitle": "string",
+              "product_type": "string",
+              "product_collection": "string",
+              "product_handle": "string",
+              "variant_sku": "string",
+              "variant_barcode": "string",
+              "variant_title": "string",
+              "variant_option_values": {},
+              "requires_shipping": true,
+              "is_discountable": true,
+              "is_tax_inclusive": true,
+              "unit_price": 0,
+              "quantity": 0,
+              "refundable_total": 0,
+              "refundable_total_per_unit": 0
+            },
+            "quantity": 0,
+            "fulfilled_quantity": 0,
+            "delivered_quantity": 0,
+            "shipped_quantity": 0,
+            "return_requested_quantity": 0,
+            "return_received_quantity": 0,
+            "return_dismissed_quantity": 0,
+            "written_off_quantity": 0,
+            "metadata": {},
+            "created_at": "2019-08-24T14:15:22Z",
+            "updated_at": "2019-08-24T14:15:22Z"
+          },
+          "created_at": "2019-08-24T14:15:22Z",
+          "updated_at": "2019-08-24T14:15:22Z",
+          "metadata": {},
+          "original_total": 0,
+          "original_subtotal": 0,
+          "original_tax_total": 0,
+          "item_total": 0,
+          "item_subtotal": 0,
+          "item_tax_total": 0,
+          "total": 0,
+          "subtotal": 0,
+          "tax_total": 0,
+          "discount_total": 0,
+          "discount_tax_total": 0,
+          "refundable_total": 0,
+          "refundable_total_per_unit": 0,
+          "product_type_id": "string"
+        }
+      ],
+      "shipping_methods": [
+        {
+          "id": "string",
+          "order_id": "string",
+          "name": "string",
+          "amount": 0,
+          "is_tax_inclusive": true,
+          "shipping_option_id": "string",
+          "data": {},
+          "metadata": {},
+          "original_total": 0,
+          "original_subtotal": 0,
+          "original_tax_total": 0,
+          "total": 0,
+          "subtotal": 0,
+          "tax_total": 0,
+          "discount_total": 0,
+          "discount_tax_total": 0,
+          "created_at": "2019-08-24T14:15:22Z",
+          "updated_at": "2019-08-24T14:15:22Z"
+        }
+      ],
+      "payment_status": "canceled",
+      "fulfillment_status": "canceled",
+      "summary": {
+        "paid_total": 0,
+        "refunded_total": 0,
+        "pending_difference": 0,
+        "current_order_total": 0,
+        "original_order_total": 0,
+        "transaction_total": 0,
+        "accounting_total": 0
+      },
+      "created_at": "2019-08-24T14:15:22Z",
+      "updated_at": "2019-08-24T14:15:22Z",
+      "original_item_total": 0,
+      "original_item_subtotal": 0,
+      "original_item_tax_total": 0,
+      "item_total": 0,
+      "item_subtotal": 0,
+      "item_tax_total": 0,
+      "original_total": 0,
+      "original_subtotal": 0,
+      "original_tax_total": 0,
+      "total": 0,
+      "subtotal": 0,
+      "tax_total": 0,
+      "discount_total": 0,
+      "discount_tax_total": 0,
+      "gift_card_total": 0,
+      "gift_card_tax_total": 0,
+      "shipping_total": 0,
+      "shipping_subtotal": 0,
+      "shipping_tax_total": 0,
+      "original_shipping_total": 0,
+      "original_shipping_subtotal": 0,
+      "original_shipping_tax_total": 0,
+      "status": "string",
+      "credit_line_total": 0,
+      "item_discount_total": 0,
+      "shipping_discount_total": 0
+    }
+  ]
+}
+
+
+If product data exists → extract price, category
+
+If document data → keep metadata minimal
+
+If fields don’t exist → set to null
+
+
+5. Embeddings
+
+Use all-minilm-l6-v2 embedding model
+
+Store embeddings in Qdrant
+
+Payload must include:
+
+text
+
+metadata
+
+parent_id
+
+6. Databases
+Qdrant
+
+Store vectors
+
+Semantic similarity search
+
+Collection auto-creation
+
+Meilisearch
+
+Store metadata only
+
+Enable:
+
+Filtering (price, category, tags)
+
+Sorting (price asc/desc)
+
+7. Retrieval Logic
+
+Implement hybrid retrieval:
+
+Semantic search from Qdrant
+
+Metadata filtering via Meilisearch
+
+Merge + re-rank results
+
+Return top-k clean context
+
+8. Chatbot Logic
+
+Console-based chatbot
+
+Flow:
+
+Take user query
+
+Detect filters (price, category, keywords)
+
+Retrieve relevant chunks
+
+Inject into prompt
+
+Generate answer using OpenAI LLM
+
+If answer not in data → say “I don’t know based on the provided data.”
+
+9. Docker Setup (MANDATORY)
+
+Create docker-compose.yml with:
+
+Qdrant → port 6333
+
+Meilisearch → port 7700
+
+App container
+
+10. Config File
+
+config.py must include:
+
+OPENAI_API_KEY = "sk-proj-"
+QDRANT_URL = "http://localhost:6333"
+MEILI_URL = "http://localhost:7700"
+
+11. Requirements
+
+Include:
+
+qdrant-client
+meilisearch
+openai
+langchain
+pypdf
+pandas
+tqdm
+python-dotenv
+
+12. README
+
+Explain:
+
+How to add data
+
+How to normalize
+
+How to index
+
+How to run chatbot
+
+Example queries
+
+13. Code Quality
+
+Clean, modular, commented
+
+Functions reusable
+
+No hardcoded dataset assumptions
+
+Fail-safe error handling
+
+OUTPUT FORMAT
+
+Provide full working code for each file
+
+Use correct filenames
+
+Do NOT omit any file
+
+Do NOT use placeholders like “implement later”
+
+PROMPT END

@@ -1,0 +1,37 @@
+{
+  "total_products": 481,
+  "categories": {
+    "Zafu": 4,
+    "Yoga": 81,
+    "Almofada": 12,
+    "Tapete": 3,
+    "General": 368,
+    "Garrafa": 6,
+    "Bolsa": 1,
+    "Medita\u00e7\u00e3o": 5,
+    "Bag": 1
+  },
+  "price_ranges": {
+    "under_50": 123,
+    "50_200": 232,
+    "200_500": 113,
+    "over_500": 9
+  },
+  "top_keywords": [
+    "goloka",
+    "yoga",
+    "livro",
+    "incenso",
+    "massala",
+    "tapete",
+    "indiano",
+    "perfume",
+    "camiseta",
+    "natural",
+    "ayurv\u00e9dico",
+    "almofada",
+    "para",
+    "legging",
+    "est\u00e1tua"
+  ]
+}
